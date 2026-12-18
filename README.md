@@ -18,19 +18,21 @@ Expected digest
 a5793642db252c5a98effa8845c9dc003fcdcae1e96d2af218a995344d61f46e
 ```
 
-## 2. Set up the environment
+## 2. Environment Setup
 
-The reference run used Windows, Python 3.9.21, PyTorch 2.7.1 with CUDA 11.8 and an NVIDIA GeForce RTX 4070 Laptop GPU (8 GB). Use a clean environment. The included PyTorch scan implementation requires neither mamba-ssm nor a CUDA compiler.
+### Original Experimental Environment
 
-```bash
-conda create -n fbamamba-review python=3.9.21 -y
-conda activate fbamamba-review
-python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu118
-python -m pip install -r requirements.txt
-python -c "import torch; print(torch.cuda.is_available())"
-```
+The original experiments were conducted on an AutoDL
+server with the following configuration:
 
-For a CPU-only installation, replace `cu118` with `cpu` in the installation command. CPU evaluation is slower and has not been benchmarked. The scripts use CUDA with mixed precision when available and otherwise use CPU float32.
+- Operating System: Ubuntu 20.04
+- Python: 3.8
+- PyTorch: 2.0.0
+- CUDA: 11.8
+- cuDNN: 8
+- GPU: 2 × NVIDIA GeForce RTX 3090 (24 GB each)
+- CPU: Intel Xeon Gold 6330
+- RAM: 124 GB
 
 ## 3. Evaluate
 
@@ -60,7 +62,5 @@ In `miou_out_FBAMamba/`, inspect `summary.csv` for class scores and `confusion_m
 ## Data and scoring
 
 Each line of `test.txt` identifies one 512 × 512 RGB image in `image/<ID>.jpg` and one indexed mask in `label/<ID>.png`. Preserve leading zeros. RGB intensities are divided by 255. The network class order is background (0), lesion or spot (1), and leaf (2). Read mask indices directly without converting the palette to RGB.
-
-Seven pixels in `label/025350.png` have indices 54 or 95. Both evaluations ignore these pixels. Boundary scoring also excludes their neighborhood within the respective boundary width to prevent artificial edges.
 
 Lesion Boundary IoU uses the inner band obtained by repeated erosion with a 3 × 3 square and zero exterior padding. Each width is the rounded fraction of the image diagonal. For each IoU, the intersection and union counts are pooled over all images before division.
