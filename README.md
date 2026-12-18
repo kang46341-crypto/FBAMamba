@@ -49,11 +49,11 @@ Reference values from the 298-image test run are shown below. Small numerical di
 
 | Metric | Reference |
 | --- | ---: |
-| Mean IoU over all three classes | 94.8061% |
+| Mean IoU over all three classes | 94.7301% |
 | Overall pixel accuracy | 99.3741% |
 | Lesion IoU | 86.9687% |
-| Lesion Boundary IoU at 0.5% (4 pixels) | 54.7953% |
-| Lesion Boundary IoU at 2% (14 pixels) | 79.4237% |
+| Lesion Boundary IoU at 0.5% (4 pixels) | 51.2753% |
+| Lesion Boundary IoU at 2% (14 pixels) | 77.4837% |
 
 In `miou_out_FBAMamba/`, inspect `summary.csv` for class scores and `confusion_matrix.csv` for ground-truth rows and prediction columns in class order 0, 1, 2. Overall pixel accuracy is printed in the terminal. The boundary script writes `boundary_iou_summary.csv` and `boundary_iou_per_image.csv`.
 
